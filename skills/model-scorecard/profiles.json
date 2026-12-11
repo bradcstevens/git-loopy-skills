@@ -153,6 +153,7 @@
     {"task": "Release chores", "what": "Version, changelog and publish steps", "role": "git-loopy:chore"}
   ],
   "skills": {
+    "ask": "copilot:explore",
     "capacity": "copilot:task",
     "chief-of-staff": "git-loopy:planning",
     "code-review": "copilot:code-review",
@@ -164,6 +165,7 @@
     "design-control-loop": "git-loopy:planning",
     "diagnosing-bugs": "git-loopy:bugfix",
     "domain-modeling": "git-loopy:planning",
+    "git-workflow-and-versioning": "git-loopy:chore",
     "grill-me": "git-loopy:planning",
     "grill-with-docs": "git-loopy:planning",
     "grilling": "git-loopy:planning",

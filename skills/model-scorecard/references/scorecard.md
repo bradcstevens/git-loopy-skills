@@ -68,6 +68,7 @@ Rows marked **user-selected** record explicit selections in `skill-headers.json`
 
 | Skill | Role | Model | Effort | Context | Score | Working set | Now |
 |---|---|---|---|---|---|---|---|
+| ask | copilot:explore | `gpt-6.1-sol` | low | 272K default | user-selected | 82K (copilot:explore profile estimate) | — |
 | capacity | copilot:task | `gpt-6.1-sol` | low | 272K default | 79 | 94K (copilot:task p95 of 27 runs) | claude-sonnet-5.5 low 200K |
 | chief-of-staff | git-loopy:planning | `auto` | max | auto default | user-selected | 170K (git-loopy:planning profile estimate) | auto max |
 | code-review | copilot:code-review | `claude-opus-5.5` | high | 200K default | 53 | 88K (copilot:code-review p95 of 215 runs) | claude-opus-5.5 medium 200K |
@@ -79,6 +80,7 @@ Rows marked **user-selected** record explicit selections in `skill-headers.json`
 | design-control-loop | git-loopy:planning | `gpt-6-astra` | medium | 272K default | 71 | 170K (git-loopy:planning profile estimate) | claude-opus-5.5 medium 1M |
 | diagnosing-bugs | git-loopy:bugfix | `claude-opus-5.5` | xhigh | 1050K long_context | user-selected | 174K (git-loopy:bugfix p95 of 19 runs) | claude-opus-5.5 xhigh 1050K |
 | domain-modeling | git-loopy:planning | `gpt-6-astra` | medium | 272K default | 71 | 170K (git-loopy:planning profile estimate) | claude-opus-5.5 medium 1M |
+| git-workflow-and-versioning | git-loopy:chore | `gpt-6.1-sol` | low | 272K default | user-selected | 72K (git-loopy:chore p95 of 14 runs) | — |
 | grill-me | git-loopy:planning | `gpt-6.1-terra` | low | 272K default | user-selected | 170K (git-loopy:planning profile estimate) | gpt-6.1-terra low 272K |
 | grill-with-docs | git-loopy:planning | `claude-opus-5.5` | xhigh | 1050K long_context | user-selected | 377K (p95 of 10 /grill-with-docs runs) | claude-opus-5.5 xhigh 1050K |
 | grilling | git-loopy:planning | `claude-opus-5.5` | xhigh | 1050K long_context | user-selected | 170K (git-loopy:planning profile estimate) | claude-opus-5.5 xhigh 1050K |
