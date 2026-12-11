@@ -1,6 +1,9 @@
 ---
 name: ask
 description: Ask which skill or flow fits your situation. A router over the skills in this repo.
+model: gpt-6.1-sol
+effort: low
+context: 272K
 disable-model-invocation: true
 ---
 

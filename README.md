@@ -80,7 +80,8 @@ situation matches. The rest you invoke by name.
 
 | Skill | Invoke | What it does |
 | --- | --- | --- |
-| [chief-of-staff](docs/chief-of-staff.md) | automatic | Pursue a long-running goal in a single session by co-ordinating subagents. |
+| ask | `/ask` | Ask which skill or flow fits your situation. |
+| [chief-of-staff](docs/chief-of-staff.md) | `/chief-of-staff` | Pursue a long-running goal in a single session by co-ordinating subagents. |
 | [code-review](docs/code-review.md) | automatic | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). |
 | [codebase-audit](docs/codebase-audit.md) | automatic | Deep audit before GitHub push: removes junk files, dead code, security holes, and optimization issues. |
 | [codebase-design](docs/codebase-design.md) | automatic | Shared vocabulary for designing deep modules. |
@@ -88,11 +89,12 @@ situation matches. The rest you invoke by name.
 | [design-control-loop](docs/design-control-loop.md) | automatic | interview the user to design an agentic control loop (sensor, controller, actuator under disturbances) tailored to their codebase, then build it as locally-runnable components plus a scheduled GitHub Copilot CLI workflow |
 | [diagnosing-bugs](docs/diagnosing-bugs.md) | automatic | Diagnosis loop for hard bugs and performance regressions. |
 | [domain-modeling](docs/domain-modeling.md) | automatic | Build and sharpen a project's domain model. |
+| git-workflow-and-versioning | automatic | Structures git workflow practices. |
 | [grill-me](docs/grill-me.md) | `/grill-me` | A relentless interview to sharpen a plan or design. |
 | [grill-with-docs](docs/grill-with-docs.md) | `/grill-with-docs` | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
 | [grilling](docs/grilling.md) | automatic | Grill the user relentlessly about a plan, decision, or idea. |
-| [handoff](docs/handoff.md) | `/handoff` | Launch a `/next` recommendation — its prompt and the runtime its routed skill names — as a background agent, then watch it to its exit and route on. |
-| [implement](docs/implement.md) | `/implement` | Implement a spec or tickets, or reconcile a branch with a moved remote head and resolve merge, rebase, or cherry-pick conflicts. |
+| [handoff](docs/handoff.md) | `/handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
+| [implement](docs/implement.md) | automatic | Implement a piece of work based on a spec or set of tickets. |
 | [implement-spec](docs/implement-spec.md) | `/implement-spec` | Implement the result of /to-spec and /to-tickets in code. |
 | [improve-codebase-architecture](docs/improve-codebase-architecture.md) | `/improve-codebase-architecture` | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
 | jev-ultrafast | automatic | Run fast goal-driven browser automation with Jev Ultrafast for navigating, searching, and interacting with visible web pages. |
@@ -122,7 +124,7 @@ situation matches. The rest you invoke by name.
 | [to-handoff](docs/to-handoff.md) | `/to-handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
 | [to-questionnaire](docs/to-questionnaire.md) | `/to-questionnaire` | Turn a decision you can't fully answer into a questionnaire for someone else to fill in. |
 | [to-spec](docs/to-spec.md) | automatic | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. |
-| [to-tickets](docs/to-tickets.md) | automatic | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
+| [to-tickets](docs/to-tickets.md) | `/to-tickets` | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). |
 | [triage](docs/triage.md) | `/triage` | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
 | [wait-what](docs/wait-what.md) | automatic | Stop. |
 | [wayfinder](docs/wayfinder.md) | `/wayfinder` | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
@@ -153,15 +155,30 @@ scripts/                  maintainer tooling and test suites (see Development)
 
 ## Development
 
+The offline checks use Git, Ruby with its bundled Psych YAML parser, Python 3 and Node.js.
+They do not install packages.
+
 ```bash
-scripts/validate-skills.sh    # check frontmatter, naming and docs links, then run the script suites
+ruby scripts/lint-skills.rb   # lint skills without running the script suites
+scripts/validate-skills.sh    # lint skills, check docs links, then run the script suites
 node scripts/build-readme.mjs # regenerate the skill index above
 scripts/list-skills.sh        # list every SKILL.md path
 scripts/link-skills.sh        # symlink all skills into ~/.copilot/skills for local testing
 ```
 
+Skill lint reads tracked and non-ignored untracked skills under `skills/`, including nested skills.
+It checks Agent Skills metadata, this repo's Copilot fields, and explicit local Markdown links and
+images in `SKILL.md`. Link targets must be present in the skill after resolving symlinks. Document
+intentional repo-only links by source and target in
+[`scripts/skill-link-exceptions.json`](scripts/skill-link-exceptions.json); the target must still
+exist in the repo. Code examples and remote URLs are not checked. A static pass does not prove a
+skill will install, be selected, or run correctly on a host.
+
+Findings identify the file, line, profile, and rule. Body length is advisory. The linter exits `0`
+for a clean run or warnings only, `1` for rule violations, and `2` if it cannot complete.
+
 `scripts/validate-skills.sh` also runs the script test suites, fail-fast per suite:
-`test-chain.sh`, `test-chain-entry.py`, `test-link-skills.sh`, `test-chain-hook.sh`,
+`test-lint-skills.py`, `test-chain.sh`, `test-chain-entry.py`, `test-link-skills.sh`, `test-chain-hook.sh`,
 `test-hook-log.sh`, `test-review-clean-record.sh`, `test-handoff.sh`, `test-next-runtime.py`,
 `test-plan-handoff.py`, `test-set-task-models.py`, `test-model-scorecard.py`,
 `test-profile-roles.py`, `test-next-sessions.py`, `test-upstream-sync.py` and

@@ -209,6 +209,16 @@
     }
   },
   "skills": {
+    "ask": {
+      "role": "copilot:explore",
+      "tier": "default",
+      "need": 82000,
+      "need_source": "copilot:explore profile estimate",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "context": "272K",
+      "selection_source": "user"
+    },
     "capacity": {
       "role": "copilot:task",
       "model": "gpt-6.1-sol",
@@ -311,6 +321,16 @@
       "tier": "default",
       "need": 170000,
       "need_source": "git-loopy:planning profile estimate"
+    },
+    "git-workflow-and-versioning": {
+      "role": "git-loopy:chore",
+      "tier": "default",
+      "need": 72309,
+      "need_source": "git-loopy:chore p95 of 14 runs",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "context": "272K",
+      "selection_source": "user"
     },
     "grill-me": {
       "role": "git-loopy:planning",

@@ -1,6 +1,9 @@
 ---
 name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+model: claude-opus-5.5
+effort: xhigh
+context: 1050K
 ---
 
 # Diagnosing Bugs
